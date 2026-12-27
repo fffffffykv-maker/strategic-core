@@ -1,10 +1,135 @@
-<meta name="google-site-verification" content="WOfOHNPyuGjS1EA0YJ1qsjczGLQ-e4yJkbagkFNub5I" />
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="GAPGPTMASKTOKENxody5c0cntlX0X" />
+    <title>اسپکور | SP CORE</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;400;700&display=swap');
+
+        body {
+            background-color: #0a0a0c;
+            color: #e0e0e0;
+            font-family: 'Vazirmatn', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* پس‌زمینه متحرک برای حس مرموز بودن */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #0a0a0c 100%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 800px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            margin: 20px;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-align: center;
+            color: #00d4ff;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+            padding-bottom: 15px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            text-align: justify;
+            margin-bottom: 25px;
+            color: #b0b0b0;
+            transition: color 0.3s ease;
+        }
+
+        p:hover {
+            color: #ffffff;
+        }
+
+        .highlight {
+            color: #00d4ff;
+            font-weight: bold;
+        }
+
+        /* انیمیشن ورود */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* افکت خط دیجیتالی (Scanline) */
+        .scanline {
+            width: 100%;
+            height: 100px;
+            z-index: 10;
+            background: linear-gradient(0deg, rgba(0, 212, 255, 0) 0%, rgba(0, 212, 255, 0.05) 50%, rgba(0, 212, 255, 0) 100%);
+            opacity: 0.1;
+            position: fixed;
+            bottom: 100%;
+            animation: scan 4s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% { bottom: 100%; }
+            100% { bottom: -100%; }
+        }
+
+        /* ریسپانسیو برای موبایل */
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .container { padding: 20px; }
+            p { font-size: 1rem; }
+        }
+    </style>
 </head>
 <body>
-  <h1>اسپکور</h1>
-  <p>جهانی پنهان که جهان آن را تغییر می‌دهد....</p>
-  <p>هسته مرکزی (SP Core) نهاد راهبردی و اطلاعاتی است که نخبگان با بهره‌برداری از هوشی بالای ۱۰ را برای عملیات ویژه به کار می‌برد. این مرکز با شبکه‌های گسترده از استعدادها در ارتباط بوده و با تمرکز ویژه بر حل پیچیده‌ترین مسائل، نقش بازوی تحلیلی فوق‌العاده‌ای را ایفا می‌کند. از ویژگی‌های بارز این مجموعه، پنهان بودن کامل آن است. هیچ آدرس فیزیکی یا دیجیتالی از آن در دسترس نیست و هویت افراد و ارتباطات در هاله‌ای از ابهام قرار دارد.</p>
-  <p>عملیات‌های آن‌ها بدون توجه و به صورت راهبردی انجام می‌شود؛ به طوری که بیشتر از آن که دیده شود، حس می‌شود. رسالت نهایی این تشکیلات، تضمین امنیت و اقتدار راهبردی است. به همین دلیل، برگزیده‌ترین افراد این مجموعه دوره‌های آموزش پشتیبانی و تخصصی دانش‌های نوین را در سر می‌گذرانند تا به بهترین شکل نقش خود را ایفا کنند.</p>
-  <p>بخش مهمی از این آموزش‌ها نیز شامل تسلط بر علوم روان‌شناختی و فنون تغییر رفتار است. مهارت‌هایی که به آنها اجازه می‌دهد در هر موقعیت نقشی که ایفا می‌کنند و در عادی‌ترین شکل ممکن، بدون جلب توجه، به فعالیت خود ادامه دهند. در هاله‌ای از ابهام و شایعات، هر نوع که ایجاد یک هویت جدید و القای تصاویری وارونه از خود در جامعه، نقشی بازی می‌کنند که نزدیک‌ترین به یک مسیر زندگی آنها به شکل دیگری باورپذیر گونا آنها بیش از آنکه برای جهان بیرونی زنده باشند، به ارواحی نامریی وقف مأموریت تبدیل شده‌اند.</p>
-  <p>به دنبال آن‌ها در نظم حیاتی و دستیابی‌شان برای دیگران، ادجای آن به نظم و اصول حاکم و وفاداری مطلق و انضباطی آهنین را در تمامی مراحل مأموریت خود رعایت می‌کنند. در نهایت، این بافتار غیرقابل شناسایی، سبب می‌شود تا حتی هرگز چهره‌های واقعی از دست خود بازنگردانند.<p>
+
+    <div class="scanline"></div>
+
+    <div class="container">
+        <h1>اسپکور</h1>
+        
+        <p style="text-align: center; font-style: italic; color: #00d4ff;">
+            « جهانی پنهان که جهان آن را تغییر می‌دهد... »
+        </p>
+
+        <p>
+            <span class="highlight">هسته مرکزی (SP Core)</span> نهاد راهبردی و اطلاعاتی است که نخبگان با بهره‌برداری از هوشی بالای ۱۰ را برای عملیات ویژه به کار می‌برد. این مرکز با شبکه‌های گسترده از استعدادها در ارتباط بوده و با تمرکز ویژه بر حل پیچیده‌ترین مسائل، نقش بازوی تحلیلی فوق‌العاده‌ای را ایفا می‌کند. از ویژگی‌های بارز این مجموعه، پنهان بودن کامل آن است. هیچ آدرس فیزیکی یا دیجیتالی از آن در دسترس نیست و هویت افراد و ارتباطات در هاله‌ای از ابهام قرار دارد.
+        </p>
+
+        <p>
+            عملیات‌های آن‌ها بدون توجه و به صورت راهبردی انجام می‌شود؛ به طوری که بیشتر از آن که دیده شود، حس می‌شود. رسالت نهایی این تشکیلات، تضمین امنیت و اقتدار راهبردی است. به همین دلیل، برگزیده‌ترین افراد این مجموعه دوره‌های آموزش پشتیبانی و تخصصی دانش‌های نوین را در سر می‌گذرانند تا به بهترین شکل نقش خود را ایفا کنند.
+        </p>
+
+        <p>
+            بخش مهمی از این آموزش‌ها نیز شامل تسلط بر علوم روان‌شناختی و فنون تغییر رفتار است. مهارت‌هایی که به آنها اجازه می‌دهد در هر موقعیت نقشی که ایفا می‌کنند و در عادی‌ترین شکل ممکن، بدون جلب توجه، به فعالیت خود ادامه دهند. در هاله‌ای از ابهام و شایعات، هر نوع که ایجاد یک هویت جدید و القای تصاویری وارونه از خود در جامعه، نقشی بازی می‌کنند که نزدیک‌ترین به یک مسیر زندگی آنها به شکل دیگری باورپذیر گونا آنها بیش از آنکه برای جهان بیرونی زنده باشند، به ارواحی نامریی وقف مأموریت تبدیل شده‌اند.
+        </p>
+
+        <p style="text-align: center; font-size: 0.9rem; opacity: 0.5;">
+            اطلاعات طبقه‌بندی شده | دسترسی غیرمجاز ممنوع
+        </p>
+    </div>
+
 </body>
+</html>
