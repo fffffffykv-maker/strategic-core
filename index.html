@@ -67,9 +67,38 @@
             text-align: center;
             color: var(--primary-color);
             font-size: 1.2rem;
-            margin-bottom: 40px;
+            margin-bottom: 24px;
             letter-spacing: 1px;
             opacity: 0.8;
+        }
+
+        .search-wrap {
+            margin-bottom: 28px;
+        }
+
+        #searchInput {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(0, 212, 255, 0.45);
+            background: rgba(5, 5, 8, 0.7);
+            color: #fff;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        #searchInput:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.15);
+        }
+
+        #searchStatus {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            min-height: 1.2em;
         }
 
         p {
@@ -78,6 +107,13 @@
             text-align: justify;
             color: var(--text-dim);
             margin-bottom: 30px;
+        }
+
+        mark.hit {
+            background: rgba(0, 212, 255, 0.28);
+            color: #fff;
+            padding: 0 3px;
+            border-radius: 4px;
         }
 
         .highlight {
@@ -113,23 +149,119 @@
     <div class="container">
         <h1>اسپکور</h1>
         <div class="subtitle">جهانی پنهان که جهان را تغییر می‌دهد</div>
+
+        <div class="search-wrap">
+            <input id="searchInput" type="search" placeholder="جستجو در متن (مثلاً: نخبگان، عملیات، روان‌شناختی)...">
+            <div id="searchStatus"></div>
+        </div>
         
         <div class="divider"></div>
 
-        <p>
+        <p class="searchable">
             <span class="highlight">هسته مرکزی (SP Core)</span> نهاد راهبردی و اطلاعاتی است که نخبگان با بهره‌برداری از هوشی بالای ۱۶۰ را برای عملیات ویژه به کار می‌برد. این مرکز با شبکه‌های گسترده از استعدادها در ارتباط بوده و با تمرکز ویژه بر حل پیچیده‌ترین مسائل، نقش بازوی تحلیلی فوق‌العاده‌ای را ایفا می‌کند. از ویژگی‌های بارز این مجموعه، پنهان بودن کامل آن است. هیچ آدرس فیزیکی یا دیجیتالی از آن در دسترس نیست و هویت افراد و ارتباطات در هاله‌ای از ابهام قرار دارد.
         </p>
 
-        <p>
+        <p class="searchable">
             عملیات‌های آن‌ها بدون توجه و به صورت راهبردی انجام می‌شود؛ به طوری که بیشتر از آن که دیده شود، حس می‌شود. رسالت نهایی این تشکیلات، تضمین امنیت و اقتدار راهبردی است. به همین دلیل، برگزیده‌ترین افراد این مجموعه دوره‌های آموزش پشتیبانی و تخصصی دانش‌های نوین را در سر می‌گذرانند تا به بهترین شکل نقش خود را ایفا کنند.
         </p>
 
         <div class="divider"></div>
 
-        <p>
+        <p class="searchable">
             بخش مهمی از این آموزش‌ها نیز شامل تسلط بر علوم روان‌شناختی و فنون تغییر رفتار است. مهارت‌هایی که به آنها اجازه می‌دهد در هر موقعیت نقشی که ایفا می‌کنند و در عادی‌ترین شکل ممکن، بدون جلب توجه، به فعالیت خود ادامه دهند.
         </p>
     </div>
+
+    <script>
+        const input = document.getElementById('searchInput');
+        const statusEl = document.getElementById('searchStatus');
+        const paras = [...document.querySelectorAll('p.searchable')];
+        const originals = paras.map(p => p.innerHTML);
+
+        const normChar = ch => {
+            if (ch === 'ي') return 'ی';
+            if (ch === 'ك') return 'ک';
+            if (ch === 'ة') return 'ه';
+            if (/[\u200c\u064b-\u065f]/.test(ch)) return ' ';
+            return ch.toLowerCase();
+        };
+
+        function buildNormMap(text) {
+            let norm = '';
+            const map = [];
+            for (let i = 0; i < text.length; i++) {
+                const n = normChar(text[i]);
+                if (n === ' ' && (norm.length === 0 || norm[norm.length - 1] === ' ')) continue;
+                norm += n;
+                map.push(i);
+            }
+            return { norm, map };
+        }
+
+        function highlightElement(el, originalHTML, query) {
+            el.innerHTML = originalHTML;
+            const q = buildNormMap(query).norm.trim();
+            if (!q) return 0;
+
+            const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+            const textNodes = [];
+            while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+            let matches = 0;
+            for (const node of textNodes) {
+                const raw = node.nodeValue;
+                const { norm, map } = buildNormMap(raw);
+                const ranges = [];
+                let pos = 0;
+                while (pos < norm.length) {
+                    const idx = norm.indexOf(q, pos);
+                    if (idx === -1) break;
+                    const start = map[idx];
+                    const end = map[idx + q.length - 1] + 1;
+                    ranges.push([start, end]);
+                    matches++;
+                    pos = idx + q.length;
+                }
+                if (!ranges.length) continue;
+
+                const frag = document.createDocumentFragment();
+                let last = 0;
+                for (const [s, e] of ranges) {
+                    if (s > last) frag.appendChild(document.createTextNode(raw.slice(last, s)));
+                    const mark = document.createElement('mark');
+                    mark.className = 'hit';
+                    mark.textContent = raw.slice(s, e);
+                    frag.appendChild(mark);
+                    last = e;
+                }
+                if (last < raw.length) frag.appendChild(document.createTextNode(raw.slice(last)));
+                node.parentNode.replaceChild(frag, node);
+            }
+            return matches;
+        }
+
+        input.addEventListener('input', () => {
+            const q = input.value.trim();
+            let total = 0;
+            let visibleParas = 0;
+
+            paras.forEach((p, idx) => {
+                const count = highlightElement(p, originals[idx], q);
+                total += count;
+                const show = !q || count > 0;
+                p.style.display = show ? '' : 'none';
+                if (show) visibleParas++;
+            });
+
+            if (!q) {
+                statusEl.textContent = '';
+            } else if (total === 0) {
+                statusEl.textContent = 'موردی پیدا نشد.';
+            } else {
+                statusEl.textContent = `${total} مورد در ${visibleParas} بند پیدا شد.`;
+            }
+        });
+    </script>
 
 </body>
 </html>
